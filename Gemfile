@@ -19,7 +19,12 @@ gem "sqlite3", "~> 2.2"
 
 alchemy_branch = ENV.fetch("ALCHEMY_BRANCH", "main")
 gem "alchemy_cms", github: "AlchemyCMS/alchemy_cms", branch: alchemy_branch
-gem "alchemy-devise", github: "AlchemyCMS/alchemy-devise", branch: alchemy_branch
+# alchemy-devise moved into the alchemy_cms repository after 8.4
+if %w[8.3-stable 8.4-stable].include?(alchemy_branch)
+  gem "alchemy-devise", github: "AlchemyCMS/alchemy-devise", branch: alchemy_branch
+else
+  gem "alchemy-devise", github: "AlchemyCMS/alchemy_cms", branch: alchemy_branch
+end
 
 gem "rubocop", require: false
 gem "standard", "~> 1.25", require: false
